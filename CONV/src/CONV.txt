@@ -32,14 +32,14 @@ End
 If S=1
 Then
     ClrHome
-    Input "X=",X
+    Input "DEC=",X
     {0}->L1
     While X>0
         X-2*int(X/2)->Y
         augment(L1,{Y})->L1
         int(X/2)->X
     End
-    Output(3,1,"Out=")
+    Output(3,1,"BIN=")
     dim(L1)->L
     If L>0
     Then
@@ -62,6 +62,20 @@ Else
     If S=2
     Then
         ClrHome
+        Input "BIN=",Str1
+        length(Str1)->L
+        0->V
+        For(I,1,L)
+            sub(Str1,I,1)->Str9
+            If Str9="0"
+            Then
+                2*V->V
+            Else
+                2*V+1->V
+            End
+        End
+        Output(3,1,"DEC=")
+        Output(4,1,V)
         Goto K
     Else
         ClrHome
