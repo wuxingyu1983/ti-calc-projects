@@ -29,17 +29,38 @@ Output(S+2,1,">")
         End
     End
 End
-
 If S=1
 Then
-
-End
-If S=2
-Then
-
-End
-If S=3
-Then
     ClrHome
-    Stop
+    Input "X=",X
+    {0}->L1
+    While X>0
+        X-2*int(X/2)->Y
+        augment(L1,{Y})->L1
+        int(X/2)->X
+    End
+    Output(3,1,"Out=")
+    dim(L1)->L
+    If L>0
+    Then
+        For(I,1,L-1)
+            Output(4,I,L1(L+1-I))
+        End
+    Else
+        Output(4,1,"0")
+    End
+    Goto K
+Else
+    If S=2
+    Then
+        ClrHome
+        Goto K
+    Else
+        ClrHome
+        Stop
+    End
 End
+Lbl K
+Pause " "
+0->K
+Goto R
