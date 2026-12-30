@@ -43,8 +43,16 @@ Then
     dim(L1)->L
     If L>0
     Then
+        0->R
+        1->C
         For(I,1,L-1)
-            Output(4,I,L1(L+1-I))
+            Output(4+R,C,L1(L+1-I))
+            C+1->C
+            If C>16
+            Then
+                R+1->R
+                1->C
+            End
         End
     Else
         Output(4,1,"0")
