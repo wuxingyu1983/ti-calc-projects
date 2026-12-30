@@ -10,25 +10,36 @@ Output(5,1,"  EXIT")
 Output(8,1,"^v:MOVE ENT:GO")
 Repeat K=105
 Output(S+2,1,">")
-    Repeat K=105 or K=45
-        Output(S+2,1,">")
-        Repeat K
-            getKey->K
-        End
+    Repeat K
+        getKey->K
+    End
+    Output(S+2,1," ")
+    If K=25 or K=34
+    Then
         Output(S+2,1," ")
-        If K=25 or K=34
+        If K=25
         Then
-            Output(S+2,1," ")
-            If K=25
-            Then
-                S-1->S
-                If S<1
-                    N->S
-            Else
-                S+1->S
-                If S>N
-                    1->S
-            End
+            S-1->S
+            If S<1
+                N->S
+        Else
+            S+1->S
+            If S>N
+                1->S
         End
     End
+End
+
+If S=1
+Then
+
+End
+If S=2
+Then
+
+End
+If S=3
+Then
+    ClrHome
+    Stop
 End
